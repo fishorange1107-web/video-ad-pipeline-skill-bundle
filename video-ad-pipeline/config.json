@@ -1,0 +1,89 @@
+{
+  "pipeline": {
+    "name": "video-ad-pipeline",
+    "version": "4.2.5",
+    "description": "AI视频广告工业化全链路编排 (Phase 0-6) v4.2.5"
+  },
+  "mode": "detailed",
+  "visual_mode": "text_only",
+  "_visual_mode_comment": "text_only: gpt-image仅作格式参考,无需API Key / visual_reference: Phase 3实际生图,需OPENAI_API_KEY",
+  "schema_paths": {
+    "phase3_reference_frame": "schemas/phase3-schema.json",
+    "_comment": "Schema 文件已从 config.json 拆分到 schemas/ 目录，Phase 3 运行时读取此路径"
+  },
+  "modes": {
+    "detailed": {
+      "label": "细致开发",
+      "segment_seconds_min": 4,
+      "segment_seconds_max": 15,
+      "phase0_competitive_analysis": "full",
+      "phase2_asset_levels": 4,
+      "phase3_panels_per_shot": "2-5",
+      "phase5_validation": "full",
+      "phase6_retrospective": "full"
+    },
+    "rapid": {
+      "label": "快速开发",
+      "segment_seconds_min": 8,
+      "segment_seconds_max": 15,
+      "phase0_competitive_analysis": "quick",
+      "phase2_asset_levels": 2,
+      "phase3_panels_per_shot": "1-2",
+      "phase5_validation": "critical_only",
+      "phase6_retrospective": "l1_only"
+    }
+  },
+  "defaults": {
+    "platform": "douyin",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "face_mode": "masked",
+    "style_preference": "治愈x燃向",
+    "video_engine": "seedance2",
+    "output_format": "seedance2_json"
+  },
+  "start_phase": 1,
+  "brand": "",
+  "product": "",
+  "target_audience": "",
+  "projects_root": ".",
+  "quality": {
+    "require_motivated_lighting": true,
+    "require_foreground_layer": true,
+    "require_proportion_reference": true
+  },
+  "preferences": {},
+  "category_presets": {
+    "_comment": "按品类预置默认参数，项目 config 以此为基础覆盖",
+    "酒类": {
+      "style_preference": "氛围×治愈",
+      "duration": 40,
+      "quality": {
+        "require_motivated_lighting": true,
+        "require_foreground_layer": true,
+        "require_proportion_reference": true
+      }
+    },
+    "萌宠": {
+      "style_preference": "治愈×温馨",
+      "quality": {
+        "require_motivated_lighting": true,
+        "require_foreground_layer": true,
+        "require_proportion_reference": true
+      }
+    },
+    "酒类_萌宠": {
+      "style_preference": "治愈×文艺",
+      "duration": 40,
+      "quality": {
+        "require_motivated_lighting": true,
+        "require_foreground_layer": true,
+        "require_proportion_reference": true
+      },
+      "scene_logic_judge_overrides": {
+        "color_logic_creative_exempt": true,
+        "_note": "高情绪值内收型治愈镜头（满足/沉醉），绕过饱和度拉满规则"
+      }
+    }
+  }
+}

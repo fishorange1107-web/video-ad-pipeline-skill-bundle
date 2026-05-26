@@ -1,0 +1,102 @@
+{
+  "_comment": "video-ad-pipeline 项目索引文件模板（v4.2）",
+  "_usage": "复制此文件为 {project_root}/project_index.json，填写项目名称后开始使用",
+  "_note": "所有文件路径均为相对于 project_root 的路径，或绝对路径",
+
+  "project_name": "项目名称（如：猫的晚安特调_萌宠调酒）",
+  "project_slug": "project-slug（如：cat-late-night-bar，用于文件名）",
+  "created_at": "2026-05-22T08:00:00Z",
+  "updated_at": "2026-05-22T08:00:00Z",
+  "config": {
+    "brand": "品牌名称",
+    "product": "产品信息",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "mode": "detailed",
+    "platform": "douyin"
+  },
+  "phases": {
+    "p0": {
+      "status": "pending",
+      "output_file": null,
+      "brainstorm_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p0_5": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": [],
+      "style_bible_generated": false
+    },
+    "p1": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p2": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p3": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p4": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p5": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    },
+    "p6": {
+      "status": "pending",
+      "output_file": null,
+      "completed_at": null,
+      "summary": null,
+      "stale_phases": []
+    }
+  },
+  "files": {
+    "p0_style_bible": "p0_style_bible.json",
+    "p0_brainstorm": "p0_brainstorm.json",
+    "p0_strategy": "p0_strategy.json",
+    "p1_script_md": "p1_script.md",
+    "p1_script_json": "p1_script.json",
+    "p2_assets": "p2_assets.json",
+    "p2_asset_prompts": "p2_asset_prompts.md",
+    "p3_storyboard_json": "p3_storyboard.json",
+    "p3_storyboard_full_md": "p3_storyboard_full.md",
+    "p3_shot_spatial_references": "p3_shot_spatial_references.json",
+    "p3_arrow_storyboards": "p3_arrow_storyboards.json",
+    "p4_prompts": "p4_prompts.json",
+    "p5_quality_report": "p5_quality_report.md",
+    "p6_retrospective": "p6_retrospective.md"
+  },
+  "metrics": {
+    "total_shots": null,
+    "total_duration": null,
+    "emotion_curve": [],
+    "shot_types": {},
+    "quality_score": null
+  },
+  "history": []
+}

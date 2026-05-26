@@ -1,0 +1,10 @@
+{
+  "skill": "segment-merge-judge",
+  "version": "2.0.0",
+  "defaults": {
+    "max_merged_duration": 15,
+    "auto_merge_threshold": 8,
+    "conflict_resolution": "priority_based"
+  },
+  "preferences": {}
+}

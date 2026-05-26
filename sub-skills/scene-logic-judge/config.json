@@ -1,0 +1,27 @@
+{
+  "skill": "scene-logic-judge",
+  "version": "1.2.0",
+  "thresholds": {
+    "pass": 115,
+    "warn": 80,
+    "block_below": 80
+  },
+  "dimensions": {
+    "spatial": {"enabled": true, "max_score": 15},
+    "action_chain": {"enabled": true, "max_score": 15},
+    "lighting_logic": {"enabled": true, "max_score": 15},
+    "object_persistence": {"enabled": true, "max_score": 15},
+    "camera_motivation": {"enabled": true, "max_score": 15},
+    "time_perception": {"enabled": true, "max_score": 10},
+    "color_logic": {"enabled": true, "max_score": 15},
+    "emotional_montage": {"enabled": true, "max_score": 15},
+    "behavior_motivation": {"enabled": true, "max_score": 15}
+  },
+  "review_mode": {
+    "_comment": "Phase 5.1 审查完必须暂停，由用户逐条判断是否采纳修复建议",
+    "pause_after_report": true,
+    "require_user_approval": true,
+    "max_retry_rounds": 3
+  },
+  "preferences": {}
+}

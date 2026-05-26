@@ -1,0 +1,5 @@
+{
+  "name": "storyboard-renderer",
+  "version": "1.7.1",
+  "description": "从 project_index.json 定位 Phase 1/2 产物，校验数据完整性后读取第14字段故事板策略和第15字段续接策略，为每镜独立生成多 Panel 故事板（Panel数由第14字段决定），并在 split_bridge 场景下标记 tail_frame_candidate: true（预期尾帧构图候选）。"
+}

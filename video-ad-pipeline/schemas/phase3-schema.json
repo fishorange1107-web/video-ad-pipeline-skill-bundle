@@ -1,0 +1,47 @@
+{
+  "_schema_version": "1.0.0",
+  "_description": "分镜参考帧字段定义+排版配置。从 config.json 拆分独立管理。修改 enabled=true/false 控制字段显隐；改 order 调顺序；改 label 调整标注名称。",
+  "_compatibility": "video-ad-pipeline >= v4.2.5",
+  "annotation_legend": {
+    "enabled": true,
+    "order": 1,
+    "symbols": {
+      "CAMERA_MOVE":   {"symbol": "↑ green arrow", "desc": "镜头运动方向",    "enabled": true},
+      "SUBJECT_MOVE":  {"symbol": "→ blue arrow",  "desc": "主体/物体运动",  "enabled": true},
+      "GAZE_FOCUS":    {"symbol": "---○ dashed line", "desc": "视线/注意力焦点", "enabled": true},
+      "ACTION":        {"symbol": "○ circle",       "desc": "关键动作",      "enabled": true},
+      "LIGHT_CHANGE":  {"symbol": "☀ sunburst",     "desc": "光线变化",      "enabled": false}
+    }
+  },
+  "panel_fields": {
+    "panel":         {"label": "画板编号", "type": "number", "enabled": true, "order": 1},
+    "timecode":      {"label": "时间码",   "type": "text",   "enabled": true, "order": 2},
+    "duration":      {"label": "时长",     "type": "text",   "enabled": true, "order": 3},
+    "shot_type":     {"label": "景别",     "type": "text",   "enabled": true, "order": 4},
+    "shot_name":     {"label": "镜名",     "type": "text",   "enabled": true, "order": 5},
+    "camera_move":   {"label": "镜头运动", "type": "text",   "enabled": true, "order": 6},
+    "subject_move":  {"label": "主体运动", "type": "text",   "enabled": true, "order": 7},
+    "gaze_focus":    {"label": "焦点",     "type": "text",   "enabled": true, "order": 8},
+    "action":        {"label": "关键动作", "type": "text",   "enabled": true, "order": 9},
+    "visual_zh":     {"label": "画面描述(中)", "type": "text", "enabled": true, "order": 10},
+    "visual_en":     {"label": "画面描述(英)", "type": "text", "enabled": true, "order": 11},
+    "technical":     {"label": "技术参数",  "type": "object", "enabled": true, "order": 12,
+      "sub_fields": {
+        "lens":     {"label": "镜头",  "enabled": true},
+        "lighting": {"label": "灯光",  "enabled": true},
+        "focus":    {"label": "对焦",  "enabled": true},
+        "mood":     {"label": "情绪",  "enabled": true}
+      }
+    },
+    "color_palette": {"label": "色板",   "type": "colors",  "enabled": true, "order": 13},
+    "image_prompt":  {"label": "生图提示词", "type": "text", "enabled": true, "order": 14},
+    "seedance_ref":  {"label": "Seedance参考", "type": "text", "enabled": false, "order": 15},
+    "sfx_notes":     {"label": "音效备注", "type": "text", "enabled": false, "order": 16}
+  },
+  "global": {
+    "aspect_ratio": "9:16",
+    "panels_per_row": 1,
+    "include_legend": true,
+    "language": "bilingual"
+  }
+}

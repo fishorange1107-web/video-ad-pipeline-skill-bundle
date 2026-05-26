@@ -1,0 +1,11 @@
+{
+  "skill": "prompt-quality-checklist",
+  "version": "1.4.1",
+  "defaults": {
+    "engine": "seedance2",
+    "mode": "strict",
+    "auto_fix": true,
+    "max_retries": 2
+  },
+  "preferences": {}
+}

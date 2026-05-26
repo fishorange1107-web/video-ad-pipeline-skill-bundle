@@ -1,0 +1,64 @@
+{
+  "_pipeline_version": "v4.3.1",
+  "_schema": "p3_arrow_storyboards",
+  "_source": "storyboard-renderer_v2_arrow_storyboard_generator",
+  "style_bible_ref": "p0_style_bible.json",
+  "arrow_storyboards": [
+    {
+      "shot_id": "01",
+      "timecode": "[00:00-00:06]",
+      "scene_id": "SCENE_01",
+      "spatial_reference_ref": "p3_shot_spatial_references.json#01",
+      "segment_id": "seg_01",
+      "is_part_of_merged_segment": false,
+      "panel_count": 4,
+      "layout": "vertical_stack",
+      "layout_direction": "top_to_bottom",
+      "layout_direction_zh": "从上往下排",
+      "layout_direction_en": "top-to-bottom vertical stack, single column",
+      "panel_order_rule": "Panel 1 is the top panel; Panel N is the bottom panel; read panels from top to bottom.",
+      "panel_order_rule_zh": "Panel 1 位于顶部，Panel N 位于底部，阅读顺序从上往下。",
+      "no_text_caption_policy": true,
+      "arrow_policy": {
+        "keep_arrows": true,
+        "arrow_style": "clean high-contrast blue arrows with white outline",
+        "arrow_meaning": "object or body motion trajectory only",
+        "forbidden_arrow_usage": ["UI annotation","bottom caption","shot number label","explanatory text"]
+      },
+      "object_lock_ids": ["OBJECT_LOCK_PRODUCT_001"],
+      "panels": [
+        {
+          "panel_index": 1, "stage": "OPEN",
+          "visual": "夜影站在吧台后，amber bottle 在左前方",
+          "motion_arrow": "",
+          "character_state": {"CHAR_001": "standing, arms resting"},
+          "object_state": {"OBJECT_LOCK_PRODUCT_001": {"geometry": "cylindrical amber bottle upright", "forbidden": "no bending no warping"}}
+        },
+        {
+          "panel_index": 2, "stage": "BUILD",
+          "visual": "夜影右手伸向瓶子",
+          "motion_arrow": "paw moving right→down (blue arrow)",
+          "character_state": {"CHAR_001": "right arm reaching"},
+          "object_state": {"OBJECT_LOCK_PRODUCT_001": {"geometry": "cylindrical amber bottle upright", "forbidden": "no bending no warping"}}
+        },
+        {
+          "panel_index": 3, "stage": "PEAK",
+          "visual": "手握住瓶颈倾斜倒酒",
+          "motion_arrow": "bottle tilting 30° (curved blue arrow)",
+          "character_state": {"CHAR_001": "paw grip on neck, pouring"},
+          "object_state": {"OBJECT_LOCK_PRODUCT_001": {"geometry": "cylindrical amber bottle tilted", "forbidden": "no bending no warping"}}
+        },
+        {
+          "panel_index": 4, "stage": "CLOSE",
+          "visual": "瓶子回正，酒液已倒入摇壶",
+          "motion_arrow": "bottle returning to upright (small blue arc)",
+          "character_state": {"CHAR_001": "paw returning bottle to rest"},
+          "object_state": {"OBJECT_LOCK_PRODUCT_001": {"geometry": "cylindrical amber bottle upright", "forbidden": "no bending no warping"}}
+        }
+      ],
+      "prompt_en": "A single-column vertical storyboard arranged from top to bottom. Panel 1 is at the top, Panel 4 is at the bottom. Read order is top-to-bottom. Storyboard panels only, no bottom text area, no captions, no labels, no panel numbers. Only clean blue motion arrows.",
+      "prompt_zh": "单列竖向故事板，从上往下排。Panel 1 位于顶部，Panel 4 位于底部，阅读顺序从上往下。故事板只含画面，无底部文字区，无色块标注，无镜头编号。仅允许蓝色运动箭头。",
+      "negative_prompt": "no bottom captions, no subtitles, no labels, no UI annotations, no text, no warped bottle"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "segment-storyboard",
+  "version": "1.1.0",
+  "description": "从 project_index.json 定位 Phase 2+3 产物，读取 p2_assets.json 和 p3_storyboard.json，校验数据完整性后组装为 seedance-director 兼容的段故事板。v1.1 新增数据校验步骤。"
+}

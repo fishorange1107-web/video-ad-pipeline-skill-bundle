@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "segment-prompt",
+  "title": "Seedance 2.0 Segment Prompt JSON",
+  "description": "video-ad-pipeline Phase 4 每段提示词的标准化JSON输出格式",
+  "type": "object",
+  "required": ["segment_id", "group", "timecode", "prompt_en", "prompt_zh", "mode", "required_assets", "quality"],
+  "properties": {
+    "segment_id": {
+      "type": "string",
+      "description": "唯一标识，格式: seg_{group}_{shot_number}，如 seg_A_01",
+      "pattern": "^seg_[A-Z]_[0-9]{2}$"
+    },
+    "group": {
+      "type": "string",
+      "description": "段落分组，如 A/B/C/D/E",
+      "pattern": "^[A-E]$"
+    },
+    "shot_number": {
+      "type": "integer",
+      "description": "本段内镜头编号（从1开始）",
+      "minimum": 1
+    },
+    "timecode": {
+      "type": "string",
+      "description": "时间码 MM:SS-MM:SS",
+      "pattern": "^[0-9]{2}:[0-9]{2}-[0-9]{2}:[0-9]{2}$"
+    },
+    "duration_sec": {
+      "type": "number",
+      "description": "本段时长（秒）",
+      "minimum": 1,
+      "maximum": 15
+    },
+    "scene_prototype": {
+      "type": "string",
+      "enum": ["Atmosphere", "Impact", "Reveal", "Transition", "Climax", "Product_Showcase", "Action", "Dialogue", "Music_Sync"],
+      "description": "场景原型"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["one_shot", "multi_cut"],
+      "description": "镜头模式：一镜到底 / 多切镜"
+    },
+    "required_assets": {
+      "type": "object",
+      "description": "★ 本段视频生成时需要上传的素材资产（非提示词部分，明确标注需要哪些图/音/视频）",
+      "required": ["at_images"],
+      "properties": {
+        "at_images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref_tag": { "type": "string", "pattern": "^@Image[0-9]+$", "description": "引用标签" },
+              "filename": { "type": "string", "description": "实际文件名" },
+              "content": { "type": "string", "description": "图片内容描述（角色定妆照/产品图/场景空镜/关键帧）" },
+              "source": { "type": "string", "enum": ["phase3_storyboard", "phase3_single_frame", "external"], "description": "图片来源" }
+            }
+          }
+        },
+        "at_video": {
+          "type": "string",
+          "description": "视频引用（如有）",
+          "pattern": "^@Video[0-9]+$"
+        },
+        "at_audio": {
+          "type": "string",
+          "description": "音频引用（如有）",
+          "pattern": "^@Audio[0-9]+$"
+        },
+        "seed_words_summary": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "本段涉及的种子词汇总（纯文字模式下替代@引用）"
+        }
+      }
+    },
+    "prompt_en": {
+      "type": "string",
+      "description": "英文提示词（7元素完整格式）",
+      "minLength": 50
+    },
+    "prompt_zh": {
+      "type": "string",
+      "description": "中文提示词（≤1800字符）",
+      "maxLength": 1800
+    },
+    "references": {
+      "type": "object",
+      "description": "★ 本段提示词中实际使用的@引用（在required_assets范围内）",
+      "properties": {
+        "at_images": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^@Image[0-9]+$" },
+          "description": "@Image引用列表"
+        },
+        "at_audio": {
+          "type": "string",
+          "description": "@Audio引用",
+          "pattern": "^@Audio[0-9]+$"
+        },
+        "at_video": {
+          "type": "string",
+          "description": "@Video引用",
+          "pattern": "^@Video[0-9]+$"
+        }
+      }
+    },
+    "seven_elements": {
+      "type": "object",
+      "required": ["subject", "action", "environment", "camera", "lighting", "style", "audio"],
+      "properties": {
+        "subject": {
+          "type": "object",
+          "properties": {
+            "description": { "type": "string" },
+            "seed_words": { "type": "array", "items": { "type": "string" } },
+            "hex_colors": { "type": "array", "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } }
+          }
+        },
+        "action": {
+          "type": "object",
+          "properties": {
+            "description": { "type": "string" },
+            "motion_type": { "type": "string" },
+            "speed": { "type": "string" }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "description": { "type": "string" },
+            "hard_anchors": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3 },
+            "contact_shadow": { "type": "string" }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "shot_size": { "type": "string", "enum": ["extreme_close_up", "close_up", "medium", "full", "long", "extreme_long"] },
+            "movement": { "type": "string" },
+            "sscp_connectors": { "type": "array", "items": { "type": "string" } },
+            "cslv_check": { "type": "boolean" }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "properties": {
+            "source": { "type": "string" },
+            "behavior": { "type": "string" },
+            "tone": { "type": "string" },
+            "preset": { "type": "string" }
+          }
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "quality": { "type": "string" },
+            "aesthetic": { "type": "string" },
+            "film_texture": { "type": "string" }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "ambient": { "type": "string" },
+            "action_sound": { "type": "string" },
+            "highlight_sound": { "type": "string" },
+            "preset": { "type": "string" }
+          }
+        }
+      }
+    },
+    "emotion": {
+      "type": "object",
+      "description": "v3.7 节拍标记",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "情绪强度 1-10"
+        },
+        "beat_type": {
+          "type": "string",
+          "enum": ["conflict", "reversal", "emotional", "info", "buffer", "ritual"],
+          "description": "节拍类型"
+        },
+        "beat_label": {
+          "type": "string",
+          "description": "中文标签: 冲突/反转/情绪/信息/缓冲/仪式"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["antislop_clean", "contact_shadow", "dual_contrast", "character_drift", "reference_complete", "zh_length_ok"],
+      "properties": {
+        "antislop_clean": { "type": "boolean" },
+        "contact_shadow": { "type": "boolean" },
+        "dual_contrast": { "type": "boolean" },
+        "character_drift": { "type": "boolean" },
+        "reference_complete": { "type": "boolean" },
+        "zh_length_ok": { "type": "boolean" },
+        "sscp_compliant": { "type": "boolean" },
+        "cslv_compliant": { "type": "boolean" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "confirmed", "modified", "skipped"],
+      "description": "本段状态"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "生成时间 ISO 8601"
+    },
+    "version": {
+      "type": "integer",
+      "description": "本段修改版本号（首次生成=1）",
+      "minimum": 1
+    }
+  }
+}

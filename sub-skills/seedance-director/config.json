@@ -1,0 +1,10 @@
+{
+  "skill": "seedance-director",
+  "version": "5.9.1",
+  "defaults": {
+    "language": "bilingual",
+    "output_format": "json",
+    "shot_mode": "multi_cut"
+  },
+  "preferences": {}
+}

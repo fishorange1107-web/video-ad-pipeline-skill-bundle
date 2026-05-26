@@ -1,0 +1,32 @@
+{
+  "skill": "pipeline-retrospective",
+  "version": "1.2",
+  "project_state_globs": [
+    "**/*_state.json",
+    "**/*_项目状态.json"
+  ],
+  "pipeline_skill_path": "../video-ad-pipeline/",
+  "sub_skill_paths": {
+    "script-evaluator": "../script-evaluator/",
+    "ai-video-script": "../ai-video-script/",
+    "script-to-storyboard": "../script-to-storyboard/",
+    "scene-asset-judge": "../scene-asset-judge/",
+    "seedance-director": "../seedance-director/",
+    "scene-logic-judge": "../scene-logic-judge/",
+    "prompt-quality-checklist": "../prompt-quality-checklist/"
+  },
+  "_note_paths": "以上路径为 skill 包内相对路径，部署后由运行时自动解析。project_state_globs 使用 glob 模式自动搜索。",
+  "category_mapping": {
+    "酒类": ["酒", "GIN", "鸡尾酒", "利口酒", "调酒"],
+    "萌宠": ["萌宠", "猫", "狗", "动物"],
+    "酒类_萌宠": ["萌宠调酒", "猫猫调酒"],
+    "质检": ["质检", "实验室", "化验"],
+    "食品": ["食品", "饮料", "零食"],
+    "其他": []
+  },
+  "analysis": {
+    "min_projects_for_l3_prediction": 3,
+    "high_iteration_threshold": 3,
+    "cross_project_min_occurrence": 2
+  }
+}

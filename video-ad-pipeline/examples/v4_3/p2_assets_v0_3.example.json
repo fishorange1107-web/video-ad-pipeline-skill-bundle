@@ -1,0 +1,69 @@
+{
+  "_data_contract_version": "0.3",
+  "_pipeline_version": "v4.3-rc1",
+  "characters": [{"character_id": "CHAR_001", "name": "夜影", "role_type": "main"}],
+  "scenes": [{"scene_id": "SCENE_01", "name": "荒野酒馆"}],
+  "products": [{"id": "PRODUCT_001", "name": "关小洋酒"}],
+  "props": [{"id": "PROP_001", "name": "cocktail_shaker", "material": "metal"}],
+  "shot_plan": [{"shot_id": "01", "scene_id": "SCENE_01"}],
+  "action_poses": [{"id": "AP_001", "character_id": "CHAR_001", "shot_ids": ["01"]}],
+  "shot_angles": [{"id": "SA_001", "scene_id": "SCENE_01", "shot_ids": ["01"]}],
+  "image_map": [],
+  "consistency_precheck": {},
+  "lighting_specs": [],
+
+  "style_reference_prompts": [{
+    "layer": "STYLE_REFERENCE", "layer_order": 1,
+    "style_bible_ref": "p0_style_bible.json",
+    "prompt_en": "Film Noir cinematic style, 3D CG fur with hand-painted textures, hard rim lighting",
+    "style_lock_block": "SHOT_STYLE: Film Noir puss-in-boots-2 hybrid..."
+  }],
+  "empty_scene_plates": [{
+    "layer": "EMPTY_SCENE_PLATE", "layer_order": 2,
+    "scene_id": "SCENE_01",
+    "forbidden_elements": ["characters", "people", "hands", "animals", "temporary_action_props"],
+    "empty_plate_policy": "environment only, no characters, no bodies, no hands"
+  }],
+  "character_sheet_prompts": [{
+    "layer": "CHARACTER_SHEET", "layer_order": 3,
+    "character_id": "CHAR_001",
+    "background_policy": "plain_or_simple_background_only"
+  }],
+  "product_prop_sheet_prompts": [{
+    "layer": "PRODUCT_PROP_SHEET", "layer_order": 4,
+    "asset_id": "PRODUCT_001",
+    "orthographic_prompt": "Front view of amber glass bottle on white background"
+  }],
+  "action_pose_reference_prompts": [{
+    "layer": "ACTION_POSE_REFERENCE", "layer_order": 5,
+    "action_pose_id": "AP_001",
+    "prop_contact_points": ["paw_grip_neck"],
+    "background_policy": "plain_or_minimal_reference_background"
+  }],
+  "shot_spatial_reference_stubs": [{
+    "layer": "SHOT_SPATIAL_REFERENCE_STUB", "layer_order": 6,
+    "shot_id": "01",
+    "required_spatial_fields": ["foreground","midground","background","character_positions","prop_positions","barriers_or_occluders"]
+  }],
+  "arrow_storyboard_reference_stubs": [{
+    "layer": "ARROW_STORYBOARD_REFERENCE_STUB", "layer_order": 7,
+    "shot_id": "01",
+    "no_text_caption_policy": true
+  }],
+  "object_lock_blocks": [{
+    "lock_id": "OBJECT_LOCK_PRODUCT_001",
+    "asset_id": "PRODUCT_001",
+    "asset_type": "product",
+    "risk_level": "high",
+    "fixed_geometry": "cylindrical_body_tapered_neck",
+    "fixed_material": "glass_amber_colored",
+    "forbidden_deformation": ["no warping","no melting","no bending","no extra handles","no duplicate object"],
+    "negative_prompt": "no warped bottle, no label drift, no warping, no melting, no bending, no shape morphing",
+    "shots_used": ["01","02","03"]
+  }],
+  "asset_prompt_layers": {
+    "schema": "asset_prompt_layers_v1",
+    "layer_count": 7,
+    "output_order": ["STYLE_REFERENCE","EMPTY_SCENE_PLATE","CHARACTER_SHEET","PRODUCT_PROP_SHEET","ACTION_POSE_REFERENCE","SHOT_SPATIAL_REFERENCE_STUB","ARROW_STORYBOARD_REFERENCE_STUB"]
+  }
+}

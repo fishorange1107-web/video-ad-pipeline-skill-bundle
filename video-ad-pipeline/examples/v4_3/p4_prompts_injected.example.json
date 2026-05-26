@@ -1,0 +1,45 @@
+{
+  "segment": "seg_01",
+  "type": "D",
+  "positive_en": "{STYLE_LOCK_BLOCK}\n{SPATIAL_REFERENCE_BLOCK}\nMedium shot behind bar...\n{DURATION_BUFFER_BLOCK}\nAction: cat pours drink...\n{OBJECT_LOCK_BLOCK}\n",
+  "positive_zh": "{风格锁定块}\n{空间参考块}\n中景吧台后...\n{时长缓冲块}\n动作：猫倒酒...\n{物体锁定块}\n",
+  "negative_en": "{NEGATIVE_PROTECTION_BLOCK} no cartoon, no human, no text",
+  "negative_zh": "{负面保护块} 无卡通，无人，无文字",
+  "style_injection": {
+    "style_bible_ref": "p0_style_bible.json",
+    "main_style": "Film_Noir_Cinematic",
+    "render_medium": "3D_CGI_fur_shader",
+    "shape_language": "slightly_stylized",
+    "style_lock_block_applied": true,
+    "forbidden_styles": ["photorealistic_documentary","plastic_toy_look"]
+  },
+  "spatial_reference_applied": {
+    "source_file": "p3_shot_spatial_references.json",
+    "shot_id": "01",
+    "camera": {"shot_size":"medium_full_shot","angle":"eye_level"},
+    "spatial_layout_summary": "foreground: bar edge; midground: cat+shaker; background: shelf",
+    "asset_locks": ["OBJECT_LOCK_PRODUCT_001"],
+    "deformation_guards": ["no warping, no melting, no bending"]
+  },
+  "object_locks_applied": ["OBJECT_LOCK_PRODUCT_001"],
+  "duration_policy": {
+    "narrative_duration_sec": 4,
+    "generation_duration_sec": 6,
+    "editorial_handle_sec": 2,
+    "duration_policy_reason": "4s narrative extended to 6s for smoother editing"
+  },
+  "prompt_injection_audit": {
+    "style_lock_block": "PASS",
+    "spatial_reference": "PASS",
+    "object_lock_block": "PASS",
+    "duration_buffer": "PASS",
+    "negative_protection": "PASS"
+  },
+  "source_refs": {
+    "p0_style_bible": "p0_style_bible.json",
+    "p1_script": "p1_script.json",
+    "p2_assets": "p2_assets.json",
+    "p3_shot_spatial_references": "p3_shot_spatial_references.json",
+    "p3_arrow_storyboards": "p3_arrow_storyboards.json"
+  }
+}

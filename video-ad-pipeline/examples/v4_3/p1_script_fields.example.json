@@ -1,0 +1,30 @@
+{
+  "_schema": "p1_script_fields_example_v4.3",
+  "style_bible_ref": "p0_style_bible.json",
+  "style_summary": {
+    "main_style": "Film_Noir_Cinematic",
+    "render_medium": "3D_CGI_fur_shader",
+    "style_lock_block": "SHOT_STYLE: Film Noir puss-in-boots-2 hybrid..."
+  },
+  "shot": {
+    "shot_id": "01",
+    "narrative_duration_sec": 4,
+    "generation_duration_sec": 6,
+    "editorial_handle_sec": 2,
+    "duration_policy_reason": "4s narrative action extended to 6s for smoother editing",
+    "timecode": "[00:00-00:06]",
+    "field_14": {
+      "schema_version": "panel_density_v2",
+      "panel_complexity": "moderate",
+      "panel_count": 4,
+      "style_bible_ref": "p0_style_bible.json",
+      "style_tags": ["main_style", "render_medium", "lighting_rules"]
+    },
+    "field_15": {
+      "continuation_type": "none",
+      "critical_prop_candidates": [
+        {"prop_name": "cocktail shaker", "reason": "rigid object, high deformation risk"}
+      ]
+    }
+  }
+}

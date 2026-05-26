@@ -1,0 +1,10 @@
+{
+  "skill": "scene-asset-judge",
+  "version": "3.1.0",
+  "defaults": {
+    "output_format": "markdown",
+    "drift_threshold_shot": 3,
+    "language": "zh"
+  },
+  "preferences": {}
+}

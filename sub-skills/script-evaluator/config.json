@@ -1,0 +1,53 @@
+{
+  "skill": "script-evaluator",
+  "version": "2.2.0",
+  "defaults": {
+    "genre": "auto",
+    "audience": "auto",
+    "scoring_strictness": "standard",
+    "pipeline_thresholds": {
+      "auto_bridge": 85,
+      "confirm_bridge": 75
+    },
+    "enable_ai_adapt_check": true,
+    "target_duration": "auto",
+    "style": "auto",
+    "pacing_intensity": "standard",
+    "enable_short_video_mode": true
+  },
+  "genres": [
+    "霸总", "复仇", "甜宠", "穿越", "重生", "悬疑",
+    "宫斗", "都市", "玄幻", "末日", "校园", "职场"
+  ],
+  "audiences": ["女频", "男频", "全龄"],
+  "styles": [
+    "搞笑", "讽刺", "悬疑", "温情", "热血", "文艺",
+    "惊悚", "治愈", "燃向", "沙雕", "暗黑", "复古"
+  ],
+  "durations": {
+    "8s": "超短视频/单镜头",
+    "15s": "抖音标准短视频",
+    "30s": "标准广告",
+    "60s": "长广告/VLOG",
+    "90s": "微短剧一集",
+    "auto": "根据剧本字数自动判断"
+  },
+  "pacing_intensity_levels": {
+    "strict": "短视频≤30s:每4s节拍/12s阻断; 长视频60s+:每8.3s节拍/22s阻断",
+    "standard": "短视频≤30s:每6s节拍/12s阻断; 长视频60s+:每10s节拍/22s阻断",
+    "lenient": "短视频≤30s:允许12s无推进; 长视频60s+:允许15s无推进"
+  },
+  "scoring_strictness_levels": {
+    "strict": "每一分都从严",
+    "standard": "标准评分",
+    "lenient": "对新手剧本适当放宽"
+  },
+  "short_video_rules": {
+    "enabled": true,
+    "duration_threshold": 30,
+    "beat_interval": "4s",
+    "max_gap": "12s",
+    "climax_tolerance": "3s"
+  },
+  "preferences": {}
+}

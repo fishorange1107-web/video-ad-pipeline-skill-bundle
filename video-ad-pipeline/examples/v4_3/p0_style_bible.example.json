@@ -1,0 +1,46 @@
+{
+  "_version": "1.0",
+  "_schema": "p0_style_bible",
+  "_pipeline_version": "v4.3-rc1",
+  "main_style": "Film_Noir_Cinematic",
+  "secondary_style": ["Western_Desaturated"],
+  "render_medium": "3D_CGI_fur_shader",
+  "shape_language": "slightly_stylized_non_realistic_proportions",
+  "lighting_rules": {
+    "primary_lighting": "hard_rim_low_angle",
+    "secondary_lighting": "warm_point_from_chimney",
+    "light_direction": "low_angle_left_rear",
+    "color_temp_range_K": [2200, 5600],
+    "shadow_style": "high_contrast_no_fill",
+    "ambient_light_policy": "exclude_ambient"
+  },
+  "color_palette": {
+    "dominant_hex": ["#2B1B17", "#4A2C2A", "#D4A574"],
+    "accent_hex": ["#E8D44D"],
+    "tone": "warm_desaturated",
+    "saturation_range": "15%_40%"
+  },
+  "camera_rules": {
+    "preferred_focal_lengths": ["35mm", "50mm"],
+    "preferred_angles": ["low_angle", "eye_level"],
+    "preferred_movements": ["dolly_in", "track_left"],
+    "forbidden_movements": ["whip_pan", "crash_zoom"],
+    "depth_of_field": "shallow"
+  },
+  "texture_rules": {
+    "material_consistency": "hand_painted_texture_on_3D_geometry",
+    "fur_or_skin_detail": "brushed_fur_with_strand_detail",
+    "surface_detail": "slightly_rough_storybook_finish"
+  },
+  "forbidden_styles": [
+    "photorealistic_documentary",
+    "plastic_toy_look",
+    "flat_anime_shading",
+    "claymation",
+    "human_hands_on_animal_characters",
+    "watercolor_rendering"
+  ],
+  "style_lock_block": "SHOT_STYLE: Film Noir puss-in-boots-2 hybrid, stylized 3D CG fur with painterly hand-painted textures, strong hard rim lighting from low angle, warm amber western-desaturated palette, high-contrast silhouettes against dark backgrounds, no photorealistic documentary, no plastic toy look, no flat anime shading, no claymation, no human hands on animal characters. Every frame must match this style signature.",
+  "style_consistency_score_required": 85,
+  "created_by_phase": "p0_5"
+}

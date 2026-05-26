@@ -1,0 +1,42 @@
+{
+  "_pipeline_version": "v4.3-rc1",
+  "_schema": "p3_shot_spatial_references",
+  "_source": "storyboard-renderer_v2_spatial_generator",
+  "style_bible_ref": "p0_style_bible.json",
+  "shot_spatial_references": [
+    {
+      "shot_id": "01",
+      "timecode": "[00:00-00:06]",
+      "scene_id": "SCENE_01",
+      "camera": {
+        "shot_size": "medium_full_shot",
+        "angle": "eye_level",
+        "lens": "50mm",
+        "camera_position": "bar_front_center_1.5m_high",
+        "camera_motion": "dolly_in_slow"
+      },
+      "spatial_layout": {
+        "foreground": ["bar_counter_edge_blurry", "bottle_base_left"],
+        "midground": ["cat_001_behind_bar", "shaker_right", "glass_center"],
+        "background": ["shelf_wall_bottles", "warm_backlight"],
+        "barriers_or_occluders": [
+          {"type": "bar_counter", "height": "waist", "affected_chars": ["CHAR_001"]}
+        ],
+        "character_positions": {"CHAR_001": "behind_bar_counter_center"},
+        "prop_positions": {"PRODUCT_001": "on_bar_counter_left_third"},
+        "left_right_relation": "CHAR_001_left_of_center_facing_right",
+        "depth_layers": 3
+      },
+      "asset_locks": ["OBJECT_LOCK_PRODUCT_001"],
+      "object_lock_inheritance": {
+        "lock_ids": ["OBJECT_LOCK_PRODUCT_001"],
+        "locked_assets": ["关小洋酒"],
+        "risk_level_summary": "high"
+      },
+      "deformation_guards": ["no warping, no melting, no bending, no label drift"],
+      "continuity_guards": ["same prop appearance across shots 01-03"],
+      "prompt_en": "Medium full shot behind bar counter, CHAR_001 black cat in center, amber bottle on left, warm shelf backlight",
+      "negative_prompt": "no warped bottle, no label drift, no warping, no melting, no bending"
+    }
+  ]
+}

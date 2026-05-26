@@ -1,0 +1,20 @@
+{
+  "skill": "script-to-storyboard",
+  "version": "2.4.0",
+  "defaults": {
+    "total_duration": 15,
+    "aspect_ratio": "16:9",
+    "character_anchor": true,
+    "output_format": "markdown_table"
+  },
+  "field_count": 13,
+  "transition_types": [
+    "match_on_action",
+    "emotional_contrast",
+    "vfx_bridge",
+    "lens_obstruction",
+    "pov_shift",
+    "pace_variation"
+  ],
+  "preferences": {}
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "ai-video-script",
+  "version": "2.1.0",
+  "defaults": {
+    "platform": "douyin",
+    "duration": 30,
+    "style": "story",
+    "output_format": "markdown",
+    "aspect_ratio": "16:9",
+    "target_engine": "seedance2"
+  },
+  "platforms": {
+    "douyin": { "max_duration": 60, "aspect_ratio": "9:16" },
+    "bilibili": { "max_duration": 600, "aspect_ratio": "16:9" },
+    "xiaohongshu": { "max_duration": 180, "aspect_ratio": "3:4" }
+  },
+  "preset_styles": ["commercial", "story", "education", "entertainment"],
+  "preferences": {}
+}
